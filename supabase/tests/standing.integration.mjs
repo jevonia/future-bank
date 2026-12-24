@@ -44,6 +44,7 @@ const migrations = [
   'migrations/20261015000100_standing.sql',
   'migrations/20261015000200_vouches_and_safety.sql',
   'migrations/20261016000100_steward_notice_reach.sql',
+  'migrations/20261021000100_circle_publishing.sql',
 ];
 
 try {

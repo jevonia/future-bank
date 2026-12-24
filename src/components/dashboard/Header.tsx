@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import Link from 'next/link';
 import { createClient } from '@/lib/supabase/client';
 import { useRouter } from 'next/navigation';
 import type { User } from '@supabase/supabase-js';
@@ -46,6 +47,7 @@ export function Header({ user, profile, onSignInClick, onProfileUpdated }: Heade
         </div>
 
         {user ? <div className="flex min-w-0 items-center gap-2 sm:gap-3">
+          <Link href="/circles" className="hidden rounded-lg border border-slate-300 px-3 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50 md:inline-flex">Circle studio</Link>
           <div className="hidden text-right sm:block">
             <p className="max-w-44 truncate text-sm font-semibold text-slate-800">{displayName}</p>
             <p className="text-xs text-slate-500">{formatCredits(balance * 60)} time credits</p>
@@ -64,6 +66,7 @@ export function Header({ user, profile, onSignInClick, onProfileUpdated }: Heade
         <p className="max-w-[55vw] truncate text-sm font-medium text-slate-700">Hi, {displayName}</p>
         <p className="rounded-full bg-violet-50 px-3 py-1 text-sm font-bold text-violet-800">{formatCredits(balance * 60)} credits</p>
       </div>}
+      {user && <div className="mx-auto max-w-screen-xl px-4 pb-3 md:hidden"><Link href="/circles" className="text-sm font-semibold text-indigo-700 underline underline-offset-2">Circle studio</Link></div>}
       {signOutError && <p role="alert" className="mx-auto max-w-screen-xl px-4 pb-2 text-sm text-red-700">{signOutError}</p>}
     </header>
     <ProfileSettingsModal isOpen={isProfileModalOpen} onClose={() => setIsProfileModalOpen(false)} profile={profile} onProfileUpdated={onProfileUpdated} />

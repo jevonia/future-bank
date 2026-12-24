@@ -408,6 +408,9 @@ export function Landing({
           <a href="#questions" className="hover:text-cobalt">
             Questions
           </a>
+          <Link href="/circles" className="hover:text-cobalt">
+            Your circle
+          </Link>
         </nav>
         <button
           type="button"
@@ -884,6 +887,17 @@ export function Landing({
           </div>
         </section>
 
+        <section className="mx-auto max-w-7xl px-5 pb-16 sm:px-8" aria-labelledby="local-circle-title">
+          <div className="flex flex-col justify-between gap-6 rounded-2xl border border-cobalt/20 bg-haze p-7 sm:flex-row sm:items-center sm:p-10">
+            <div className="max-w-2xl">
+              <p className="text-base font-bold text-cobalt">For your block, your center, your community</p>
+              <h2 id="local-circle-title" className="mt-2 text-3xl font-bold">A familiar place in a wider circle</h2>
+              <p className="mt-3 text-base leading-7 text-slate-700">Give your local circle its own name, look, and welcome. Make a page and invitation draft that feel like your neighbors.</p>
+            </div>
+            <Link href="/circles" className="button-primary shrink-0 self-start sm:self-center">Create your circle’s look <span aria-hidden="true">↗</span></Link>
+          </div>
+        </section>
+
         <section
           id="sources"
           aria-labelledby="sources-title"
@@ -941,6 +955,9 @@ export function Landing({
             </Link>
             <Link href="/constellation" className="hover:text-cobalt">
               Sample help map
+            </Link>
+            <Link href="/circles" className="hover:text-cobalt">
+              Create your circle’s look
             </Link>
             <Link href="/privacy" className="hover:text-cobalt">
               Privacy and terms
