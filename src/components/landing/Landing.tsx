@@ -538,6 +538,9 @@ export function Landing({
               <p className="mt-4 leading-8 text-slate-700">
                 Anything legal and kind that two people agree on can count.
               </p>
+              <Link href="/constellation" className="button-secondary mt-5">
+                Try the sample help map <span aria-hidden="true">→</span>
+              </Link>
             </div>
             <ul className="flex flex-wrap gap-2.5">
               {shares.map((item, index) => (
@@ -935,6 +938,9 @@ export function Landing({
             </a>
             <Link href="/standing" className="hover:text-cobalt">
               How standing works
+            </Link>
+            <Link href="/constellation" className="hover:text-cobalt">
+              Sample help map
             </Link>
             <Link href="/privacy" className="hover:text-cobalt">
               Privacy and terms

@@ -1,0 +1,369 @@
+.toolbar,
+.switcher,
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.toolbar {
+  margin: 1.4rem 0 1rem;
+  justify-content: space-between;
+}
+.switcher {
+  background: var(--color-haze);
+  border-radius: 2rem;
+  padding: 0.25rem;
+  gap: 0.25rem;
+}
+.switcher button {
+  min-height: 44px;
+  font-weight: bold;
+  padding: 0.5rem 1.1rem;
+  border-radius: 2rem;
+}
+.switcher button:hover {
+  background: var(--color-sky);
+}
+.switcher button[aria-pressed="true"] {
+  background: var(--color-cobalt);
+  color: white;
+}
+.key {
+  color: var(--color-cobalt-deep);
+  font-weight: bold;
+  font-size: 0.94rem;
+}
+.layout {
+  display: grid;
+  gap: 1.25rem;
+  grid-template-columns: minmax(0, 2fr) minmax(20rem, 1fr);
+}
+.cool {
+  --wash: var(--color-sky);
+  --accent: var(--color-cobalt-deep);
+  --star: #90dfff;
+}
+.warm {
+  --wash: var(--color-sun-soft);
+  --accent: #754103;
+  --star: var(--color-sun);
+}
+.even {
+  --wash: var(--color-mint);
+  --accent: #075a41;
+  --star: #89f4c9;
+}
+.legend {
+  display: flex;
+  gap: 0.5rem 1.25rem;
+  flex-wrap: wrap;
+  font-size: 0.9rem;
+  margin-bottom: 1rem;
+}
+.legend li {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.legend li::before {
+  content: "";
+  background: var(--wash);
+  border: 1px solid var(--accent);
+  border-radius: 0.35rem;
+  width: 1.1em;
+  height: 1.1em;
+}
+
+.heat,
+.stars,
+.compare {
+  display: grid;
+  gap: 0.75rem;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-content: start;
+}
+.heat button,
+.stars button,
+.compare button {
+  color: var(--color-ink);
+  background: var(--wash);
+  border-radius: 1.25rem;
+  display: flex;
+  position: relative;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 1.1rem 0.35rem;
+  gap: 0.5rem;
+  min-width: 0;
+}
+.layout button:is(:focus-visible, :hover),
+.switcher button:focus-visible {
+  outline: 3px solid var(--color-cobalt);
+  outline-offset: 2px;
+}
+.layout button:focus-visible,
+.switcher button:focus-visible {
+  outline: 3px dashed var(--color-ink);
+  outline-offset: 3px;
+}
+.layout button[aria-pressed="true"] {
+  box-shadow: inset 0 0 0 3px var(--color-cobalt);
+}
+.heat button:first-child:nth-last-child(1) {
+  grid-column: 1 / -1;
+}
+.stars button:first-child:nth-last-child(1) {
+  grid-column: 1 / -1;
+}
+.check {
+  position: absolute;
+  top: 0.7rem;
+  right: 0.7rem;
+  display: grid;
+  place-items: center;
+  color: white;
+  background: var(--color-cobalt);
+  width: 1.6rem;
+  height: 1.6rem;
+  border-radius: 50%;
+  font-weight: bold;
+}
+.picture {
+  display: block;
+  width: 6.25rem;
+  height: 6.25rem;
+}
+.caption {
+  display: grid;
+  gap: 0.25rem;
+  line-height: 1.35;
+  color: var(--accent);
+  font-weight: bold;
+}
+.caption b {
+  color: var(--color-ink);
+  font: bold 1.5rem/1.15 var(--font-display);
+}
+.stars {
+  background: var(--color-night);
+  border-radius: 1.25rem;
+  padding: 0.75rem;
+  gap: 0.5rem;
+}
+.stars button {
+  color: var(--star);
+  background: transparent;
+  padding: 0.9rem 0.25rem;
+}
+.stars .caption {
+  color: var(--star);
+}
+.stars .caption b {
+  color: white;
+}
+.stars button[aria-pressed="true"] {
+  box-shadow: inset 0 0 0 3px var(--star);
+}
+.stars button:is(:hover, :focus-visible) {
+  outline-color: var(--color-paper);
+}
+.stars .check {
+  background: var(--star);
+  color: var(--color-night);
+}
+.stars .picture {
+  width: 5.5rem;
+  position: relative;
+}
+.stars .picture::before,
+.stars .picture::after {
+  content: "✦";
+  position: absolute;
+  top: 12%;
+  left: -14%;
+  font-size: 1.25rem;
+}
+.stars .picture::after {
+  top: 60%;
+  left: 102%;
+  font-size: 1rem;
+}
+.compare {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.5rem;
+}
+.compare button {
+  flex-direction: row;
+  text-align: left;
+  justify-content: space-between;
+  padding: 0.7rem 1.3rem;
+}
+.compare .caption {
+  font-size: 0.9rem;
+}
+.compare .caption b {
+  font-size: 1.25rem;
+}
+.compare .counts {
+  width: 64%;
+  font-size: 0.875rem;
+  gap: 0.15rem;
+  margin: 0;
+}
+.details {
+  background: var(--color-haze);
+  border-radius: 1.25rem;
+  padding: 1.5rem;
+  align-self: start;
+}
+.details p {
+  line-height: 1.65;
+}
+.actions {
+  margin-top: 1.1rem;
+}
+.actions strong {
+  width: 100%;
+  font-size: 0.875rem;
+}
+.actions button[aria-pressed="true"] {
+  color: var(--color-cobalt-deep);
+  background: white;
+}
+.counts {
+  display: grid;
+  gap: 0.55rem;
+  margin: 1.1rem 0;
+  font-size: 0.94rem;
+  font-variant-numeric: tabular-nums;
+}
+.counts > span {
+  display: grid;
+  grid-template-columns: 5.2em 1fr 2.2em;
+  align-items: center;
+  gap: 0.5rem;
+}
+.counts b {
+  text-align: right;
+}
+.track {
+  background: #12163312;
+  border-radius: 0.4rem;
+  height: 0.8rem;
+  overflow: hidden;
+}
+.track > span {
+  display: block;
+  height: 100%;
+  background: var(--color-cobalt);
+}
+.counts > span + span .track > span {
+  background: var(--color-leaf-deep);
+}
+.note {
+  font-size: 0.9rem;
+  margin-top: 1.1rem;
+  color: #46526a;
+  max-width: 72ch;
+}
+
+@media (max-width: 1023px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .details {
+    display: grid;
+    grid-template-columns: 1.25fr 1fr;
+    gap: 1.5rem;
+  }
+  .actions {
+    margin-top: 0;
+    align-content: center;
+  }
+  .caption b {
+    font-size: 1.3rem;
+  }
+  .caption {
+    font-size: 0.94rem;
+  }
+}
+@media (max-width: 700px) {
+  .heat,
+  .stars {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.5rem;
+  }
+  .heat button,
+  .stars button {
+    padding: 0.65rem 0.2rem;
+    gap: 0.25rem;
+    border-radius: 1rem;
+  }
+  .picture,
+  .stars .picture {
+    width: 4rem;
+    height: 4rem;
+  }
+  .stars {
+    padding: 0.5rem;
+  }
+  .check {
+    top: 0.35rem;
+    right: 0.35rem;
+    width: 1.25rem;
+    height: 1.25rem;
+    font-size: 0.875rem;
+  }
+  .caption,
+  .compare .caption {
+    font-size: 0.83rem;
+  }
+  .caption b {
+    font-size: 1.15rem;
+  }
+  .details {
+    display: block;
+    padding: 1.15rem;
+  }
+  .actions {
+    margin-top: 1rem;
+  }
+  .switcher {
+    width: 100%;
+    gap: 0;
+  }
+  .switcher button {
+    flex: 1 1 auto;
+    font-size: 0.92rem;
+    padding: 0.45rem;
+  }
+  .compare button {
+    display: grid;
+    padding: 0.8rem 1rem;
+    grid-template-columns: 1fr;
+  }
+  .compare .caption {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .compare .counts {
+    width: 100%;
+  }
+}
+@media (max-width: 390px) {
+  .caption b {
+    font-size: 1rem;
+  }
+  .caption {
+    font-size: 0.77rem;
+  }
+  .switcher button {
+    font-size: 0.82rem;
+    padding-inline: 0.25rem;
+  }
+}
