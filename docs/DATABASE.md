@@ -52,6 +52,10 @@ For an offer listing, the caller requests help and the owner is the provider. Fo
 
 `20261016000100_steward_notice_reach.sql` fixes finding D1 of the October 16 agent review. It is tested in PGlite and has **not** been applied to the hosted project; apply it with the same guarded process as the standing migrations (read-only preflight, private snapshot, rehearsed rollback, one transaction, postflight). `bank_notify_stewards` now drops NULLs from its exclude list (a NULL made `<> all` NULL for every steward, so a concern about no named member reached nobody) and returns how many stewards it notified. `bank_safety_checkin` and `bank_raise_concern` keep their input signatures but now return one row: `(checkin_id, stewards_notified)` and `(concern_id, stewards_notified)`. The row is still saved when no steward could be told, for example a "call me" during an exchange with the only steward, or a concern about the only steward. Then `stewards_notified` is 0 and the dashboard tells the member that no steward could be reached and points them to the coordinator contact. A `fine` check-in returns NULL for the count. Older dashboard code ignores the result, so the code and the migration can ship in either order.
 
+## Circle publishing (prepared locally; not applied)
+
+`20261021000100_circle_publishing.sql` adds private account-saved circle identities, coordinator review, approved public snapshots, and private event history. It is additive and does not change existing bank/standing permissions or credits. See [CIRCLE_PUBLISHING.md](CIRCLE_PUBLISHING.md) for the workflow and guarded rollout. Apply it only after the backup/preview/preflight process above; run `supabase/inspect/circles-postflight.sql` afterward. The in-memory circle publishing/privacy suite is included in `npm run test`. No hosted circle migration or publication is recorded as completed.
+
 ## Local verification
 
 The in-memory integration test requires Node and `@electric-sql/pglite`:

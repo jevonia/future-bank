@@ -13,7 +13,7 @@ export const metadata: Metadata = {
     "What New Future Bank keeps about you, who can see it, and the rules every member agrees to.",
 };
 
-const updated = "October 15, 2026";
+const updated = "October 21, 2026";
 
 const agreements = [
   [
@@ -199,6 +199,34 @@ export default function PrivacyAndTermsPage() {
             analytics tools.
           </p>
 
+          <Sub>Circle branding drafts</Sub>
+          <p className="mt-3 leading-8 text-slate-700">
+            The circle studio saves your draft text and logo in this browser
+            so you can keep editing. You can download a copy or remove the saved draft by clearing this
+            site&apos;s browser storage.
+          </p>
+          <p className="mt-3 leading-8 text-slate-700">
+            If you choose to save a circle to your account, its branding,
+            address, and owner are stored in our database. The saved draft is
+            visible to you. When you send it for review, coordinators can see
+            that submitted version. We also keep a record of saves, review
+            requests, decisions, and notes for the host.
+          </p>
+          <p className="mt-3 leading-8 text-slate-700">
+            After coordinator approval, a separate copy of the circle&apos;s
+            branding and meeting details becomes public without sign-in.
+            Editing the saved draft does not change that public copy. The
+            owner or a coordinator can take the public page offline. Existing
+            shared links and downloaded copies cannot be recalled.
+          </p>
+          <p className="mt-3 leading-8 text-slate-700">
+            A review link includes a copy of the draft after the # in its
+            address. Anyone with the complete link can see that text and logo
+            without signing in. Later changes do not update an earlier link.
+            Keep private addresses and member information out of drafts.
+            Downloaded files also contain the draft you chose to export.
+          </p>
+
           <Sub>Who can see what</Sub>
           <List
             items={[
@@ -213,7 +241,7 @@ export default function PrivacyAndTermsPage() {
               "A pause is seen by the paused member and by the stewards. It does not show on anyone's profile.",
               "First-meeting answers are seen only by the two people in the exchange. Check-ins and private notes for stewards are seen by you and by stewards who are not part of that exchange. The other person never sees them.",
               "When two stewards have nominated someone to be a steward, every member gets a notice with that person's name, so anyone can raise a concern in private.",
-              "People who are not signed in see only totals: how many members there are and how many hours have been traded.",
+              "For bank activity, people who are not signed in see only totals: how many members there are and how many hours have been traded. Approved circle pages are public. Circle branding drafts can also be viewed by anyone with their complete review link.",
               "The coordinator, who runs the site, can see all of this in order to keep the bank working and to sort things out when something goes wrong.",
             ]}
           />
@@ -227,7 +255,8 @@ export default function PrivacyAndTermsPage() {
             items={[
               <>
                 <strong>Supabase</strong> stores the database and runs sign-in.
-                Everything listed above lives there.
+                Membership, exchange records, and circle drafts you choose to
+                save to your account live there. Local-only drafts stay in your browser.
               </>,
               <>
                 <strong>Vercel</strong> hosts the website.
@@ -260,6 +289,7 @@ export default function PrivacyAndTermsPage() {
               "You can change your username and picture any time in Profile settings.",
               "You can edit or archive your own offers and requests.",
               "You can take back a vouch you wrote.",
+              "You can take a published circle page offline. To remove an account-saved circle and its review history, contact the coordinator. Drafts saved only on your device can be removed by clearing this site's browser storage.",
               "Concern records are the most private things the bank holds. They stay until the coordinator deletes them by hand. The plan is to review them once a year and delete the ones no longer needed.",
               <>
                 To delete your account,{" "}

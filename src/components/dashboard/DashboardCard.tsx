@@ -22,7 +22,7 @@ export function DashboardCard({
   id?: string;
 }) {
   return (
-    <section id={id} className={`panel p-5 sm:p-6 ${className}`}>
+    <section id={id} tabIndex={id ? -1 : undefined} className={`panel p-5 sm:p-6 ${className}`}>
       <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
         <div>
           {eyebrow && (

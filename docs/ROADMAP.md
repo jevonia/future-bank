@@ -23,9 +23,11 @@ Before broader member onboarding:
 
 ## P1 — Run a deliberately small pilot
 
+The [community resilience proposal](COMMUNITY_RESILIENCE_PLAN.md) and [gathering guide](RESILIENCE_PILOT.md) give this pilot a six-week test. Can neighbors get help when the usual helper takes a break?
+
 Start with roughly 10–20 people from one neighborhood, organization, or existing circle that already has a reason to trust one another. Name a human coordinator and make clear how members can contact them.
 
-1. Invite people personally and explain that this is a time bank, not a paid marketplace. Ask each person to add one offer and one request during a short onboarding session.
+1. Invite people personally and explain how time credits work. During a short onboarding session, welcome a request, an offer, both or simply looking around. Give asking and offering equal time.
 2. Facilitate the first matches by hand. Help both people agree on scope, minutes, timing, accessibility, and cancellation expectations before accepting an exchange.
 3. Encourage members to confirm completion promptly and check their ledger together after the first few exchanges. Ask what felt unclear or unsafe while the details are fresh.
 4. Keep the first month simple. Projects can support an already-organized group effort. Hold off on fund transfers until the facilitator and members have agreed how requests are evaluated and reported.

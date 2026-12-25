@@ -15,6 +15,7 @@ import { LoginModal } from "@/components/modals/LoginModal";
 import { EmailConfirmationBanner } from "@/components/EmailConfirmationBanner";
 import { Landing } from "@/components/landing/Landing";
 import { GettingStarted } from "@/components/dashboard/GettingStarted";
+import { CommunityMap } from "@/components/constellation/HelpMap";
 import { PlusGlyph, StarGlyph } from "@/components/illustrations";
 import { buildStandingIndex } from "@/lib/standing-view";
 import { MIN_STANDING_LABELS, meetsMinimum } from "@/lib/standing";
@@ -445,7 +446,9 @@ export default function DashboardClient({
               .
             </h1>
             <p className="mt-2 text-sm text-white/70">
-              What would help your community move forward today?
+              <a href="#help-map" className="font-bold text-white underline underline-offset-4">
+                See where neighbors could use a hand
+              </a>
             </p>
           </div>
           <div className="flex flex-wrap gap-3">
@@ -553,6 +556,19 @@ export default function DashboardClient({
             </p>
           </DashboardCard>
         </section>
+
+        <CommunityMap
+          areas={serverState.communityAreas}
+          onBrowse={(name, tab) => {
+            setCategory(name);
+            setQuery("");
+            setWantFormat("any");
+            setMarketTab(tab);
+            const directory = document.getElementById("find-a-neighbor");
+            directory?.focus({ preventScroll: true });
+            directory?.scrollIntoView({ block: "start" });
+          }}
+        />
 
         <DashboardCard
           id="find-a-neighbor"

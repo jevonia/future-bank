@@ -1,4 +1,5 @@
 import type { User } from '@supabase/supabase-js';
+import type { Area } from './constellation';
 import type { MinStanding, StandingLevel } from './standing';
 
 export interface MemberProfile {
@@ -45,6 +46,7 @@ export interface AppState {
     error: string | null;
     marketplaceOffers: Offer[];
     marketplaceWants: Want[];
+    communityAreas?: Area[] | null;
     exchanges: Exchange[];
     messages: ExchangeMessage[];
     transactions: LedgerEntry[];

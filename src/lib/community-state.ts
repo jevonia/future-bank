@@ -1,5 +1,6 @@
 import { createClient } from '@/lib/supabase/server';
 import { isSupabaseConfigured } from '@/lib/auth-config';
+import { communityAreas } from './constellation';
 import type { AppState, KnownProgress, MemberProfile, MemberStanding, PublicSummary, StewardData } from '@/lib/types';
 
 export function emptyCommunityState(): AppState {
@@ -35,8 +36,8 @@ export async function loadCommunityState(): Promise<AppState> {
     const queries = await Promise.all([
       supabase.from('profiles').select('id,username,avatar_url'),
       supabase.rpc('bank_account_summary').single(),
-      supabase.from('offers').select('*').eq('active', true).order('created_at', { ascending: false }).limit(500),
-      supabase.from('wants').select('*').eq('active', true).order('created_at', { ascending: false }).limit(500),
+      supabase.from('offers').select('*', { count: 'exact' }).eq('active', true).order('created_at', { ascending: false }).limit(500),
+      supabase.from('wants').select('*', { count: 'exact' }).eq('active', true).order('created_at', { ascending: false }).limit(500),
       supabase.from('exchanges').select('*').order('created_at', { ascending: false }).limit(200),
       supabase.from('exchange_messages').select('*').order('created_at', { ascending: false }).limit(1000),
       supabase.from('ledger_entries').select('*').order('created_at', { ascending: false }).limit(200),
@@ -77,6 +78,9 @@ export async function loadCommunityState(): Promise<AppState> {
     const listing = <T extends { title?: string | null; description?: string | null; category?: string | null; user_id: string }>(row: T) => ({ ...row, title: row.title || 'Untitled', description: row.description || '', category: row.category || 'Other', profiles: memberMap.get(row.user_id) });
     state.marketplaceOffers = (offers.data || []).map(listing);
     state.marketplaceWants = (wants.data || []).map(listing);
+    state.communityAreas = offers.error || wants.error ? null : communityAreas(
+      state.marketplaceOffers, state.marketplaceWants, offers.count, wants.count,
+    );
     state.offers = state.marketplaceOffers.filter(item => item.user_id === userId);
     state.wants = state.marketplaceWants.filter(item => item.user_id === userId);
     state.exchanges = (exchanges.data || []).map(exchange => ({ ...exchange, provider: memberMap.get(exchange.provider_id), requester: memberMap.get(exchange.requester_id) }));
